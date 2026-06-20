@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Autism Detection System</title>
+
+<style>
+
+body{
+background:linear-gradient(to right,#667eea,#764ba2);
+font-family:Arial;
+text-align:center;
+padding-top:100px;
+color:white;
+}
+
+button{
+padding:15px 30px;
+font-size:20px;
+border:none;
+border-radius:10px;
+background:white;
+color:#764ba2;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Hybrid Machine Learning Model for Accurate Autism Diagnosis</h1>
+
+<h2>AI Powered Autism Detection System</h2>
+
+<p>
+Questionnaire Analysis | Face Analysis | Voice Analysis
+</p>
+
+<div style="
+display:flex;
+justify-content:center;
+align-items:center;
+gap:30px;
+margin-top:40px;
+flex-wrap:wrap;
+">
+
+    <!-- Left Image -->
+    <img
+    src="{{ url_for('static', filename='images/autism1.jpg') }}"
+    width="220"
+    style="
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+    ">
+
+    <!-- Autism Information -->
+    <div style="
+    max-width:500px;
+    color:white;
+    text-align:center;
+    ">
+
+        <h2 style="margin-bottom:15px;">
+        Understanding Autism
+        </h2>
+
+        <p style="
+        line-height:1.8;
+        font-size:18px;
+        ">
+        Autism Spectrum Disorder (ASD) is a developmental condition that
+        affects communication, social interaction, behaviour, and learning.
+        Early screening and intervention can help children improve social,
+        language, and cognitive skills.
+        </p>
+
+        <br>
+
+        <p style="
+        line-height:1.8;
+        font-size:17px;
+        ">
+        This AI-powered Autism Detection System uses questionnaire analysis
+        and machine learning techniques to provide a preliminary autism risk
+        assessment and generate personalized recommendations.
+        </p>
+
+    </div>
+
+    <!-- Right Image -->
+    <img
+    src="{{ url_for('static', filename='images/autism2.jpg') }}"
+    width="220"
+    style="
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+    ">
+
+</div>
+<a href="/questionnaire">
+<button>Start Assessment</button>
+</a>
+
+</body>
+</html>

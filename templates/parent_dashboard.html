@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Parent Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f5f5f5;
+padding:30px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+h1{
+text-align:center;
+color:#5B21B6;
+}
+
+.card{
+background:#fafafa;
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+}
+
+.label{
+font-weight:bold;
+color:#5B21B6;
+}
+
+.btn{
+text-align:center;
+margin-top:30px;
+}
+
+button{
+background:#5B21B6;
+color:white;
+padding:12px 30px;
+border:none;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Parent Dashboard</h1>
+
+<div class="card">
+
+<p><span class="label">Child Name:</span> {{ child[0] }}</p>
+
+<p><span class="label">Age:</span> {{ child[1] }}</p>
+
+<p><span class="label">Gender:</span> {{ child[2] }}</p>
+
+<p><span class="label">Score:</span> {{ child[3] }}</p>
+
+<p><span class="label">Risk Level:</span> {{ child[4] }}</p>
+
+</div>
+
+<div class="card">
+
+<h3 style="color:#5B21B6;">Parent Guidance</h3>
+
+<ul>
+<li>Monitor communication skills.</li>
+<li>Encourage social interaction.</li>
+<li>Maintain a daily routine.</li>
+<li>Consult specialists if required.</li>
+<li>Track progress regularly.</li>
+</ul>
+
+</div>
+
+
+
+</div>
+
+</body>
+</html>

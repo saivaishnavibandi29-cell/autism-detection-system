@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Autism Diagnosis Result</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.container{
+    width:90%;
+    max-width:900px;
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.header h1{
+    color:#4c1d95;
+    margin-bottom:10px;
+}
+
+.header p{
+    color:gray;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    padding:20px;
+    border-radius:15px;
+    color:white;
+    text-align:center;
+}
+
+.score{
+    background:linear-gradient(135deg,#11998e,#38ef7d);
+}
+
+.risk{
+    background:linear-gradient(135deg,#ff512f,#dd2476);
+}
+
+.recommend{
+    background:linear-gradient(135deg,#396afc,#2948ff);
+}
+
+.card h2{
+    margin-bottom:10px;
+}
+
+.card p{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.recommendation-box{
+    margin-top:30px;
+    background:#f5f7ff;
+    padding:20px;
+    border-radius:15px;
+}
+
+.recommendation-box h2{
+    color:#4c1d95;
+    margin-bottom:10px;
+}
+
+.recommendation-box p{
+    line-height:1.8;
+    color:#333;
+}
+
+.progress-container{
+    margin-top:25px;
+}
+
+.progress{
+    width:100%;
+    height:25px;
+    background:#ddd;
+    border-radius:30px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    width:{{score}}%;
+    background:linear-gradient(90deg,#00c853,#ffeb3b,#ff1744);
+}
+
+.btn{
+    margin-top:30px;
+    text-align:center;
+}
+
+.btn a{
+    text-decoration:none;
+    background:#4c1d95;
+    color:white;
+    padding:12px 25px;
+    border-radius:10px;
+    font-size:18px;
+}
+
+.btn a:hover{
+    background:#311b92;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div
+style="
+background:#f8f9fa;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+">
+
+<h2 style="color:#4c1d95;">
+Patient Information
+</h2>
+
+<p>
+<b>Name:</b> {{child_name}}
+</p>
+
+<p>
+<b>Age:</b> {{age}}
+</p>
+
+<p>
+<b>Gender:</b> {{gender}}
+</p>
+
+</div>
+<div class="header">
+<h1>Hybrid Machine Learning Autism Diagnosis Report</h1>
+<p>AI Powered Autism Risk Assessment System</p>
+</div>
+
+<div class="cards">
+
+<div class="card score">
+<h2>Hybrid Score</h2>
+<p>{{score}}</p>
+</div>
+
+<div class="card risk">
+<h2>Risk Level</h2>
+<p>{{risk}}</p>
+</div>
+
+</div>
+
+<div class="progress-container">
+
+<h2 style="margin-bottom:10px;color:#4c1d95;">
+Risk Percentage
+</h2>
+
+<div class="progress">
+<div class="progress-bar"></div>
+</div>
+
+</div>
+
+<div class="recommendation-box">
+
+<h2>AI Recommendations</h2>
+
+<p>
+{{recommendation}}
+</p>
+{% if risk == "High Risk" %}
+
+<div class="recommendation-box">
+
+<h2>Consult Specialists</h2>
+
+<p>
+✓ Developmental Pediatrician<br>
+✓ Child Psychologist<br>
+✓ Speech Therapist<br>
+✓ Occupational Therapist<br>
+✓ Behavioral Therapist
+</p>
+<br>
+
+<a href="https://www.google.com/search?q=autism+centers+near+me" target="_blank">
+
+<button style="
+padding:12px 30px;
+background:#dc2626;
+color:white;
+border:none;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
+">
+
+Find Nearby Autism Centers
+
+</button>
+
+</a>
+</div>
+
+{% endif %}
+
+</div>
+
+<div style="text-align:center; margin-top:30px;">
+
+<a href="/static/reports/autism_report.pdf" target="_self">
+<button style="
+padding:12px 30px;
+background:#5B21B6;
+color:white;
+border:none;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
+margin:10px;
+">
+Download PDF Report
+</button>
+</a>
+
+<a href="/dashboard">
+<button style="
+padding:12px 30px;
+background:#5B21B6;
+color:white;
+border:none;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
+margin:10px;
+">
+View Dashboard
+</button>
+</a>
+<a href="/parent_dashboard">
+<button style="
+padding:12px 30px;
+background:#5B21B6;
+color:white;
+border:none;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
+margin:10px;">
+Parent Dashboard
+</button>
+</a>
+</div>
+<br><br>
+
+<div style="text-align:center;">
+
+<a href="/questionnaire">
+<button style="
+padding:12px 30px;
+background:#5B21B6;
+color:white;
+border:none;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
+margin:10px;
+">
+New Assessment
+</button>
+</a>
+
+</div>
+
+</div>
+
+
+</body>
+</html>

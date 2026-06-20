@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Analytics Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#6a11cb,#2575fc);
+padding:30px;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:20px;
+max-width:1000px;
+margin:auto;
+}
+
+h1{
+text-align:center;
+color:#6a11cb;
+margin-bottom:30px;
+}
+
+canvas{
+max-width:700px;
+margin:auto;
+display:block;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Autism Analytics Dashboard</h1>
+
+<canvas id="riskChart"></canvas>
+
+</div>
+
+<script>
+
+const ctx = document.getElementById('riskChart');
+
+new Chart(ctx,{
+type:'bar',
+data:{
+labels:[
+'High Risk',
+'Moderate Risk',
+'Low Risk'
+],
+datasets:[{
+label:'Patients',
+data:[
+{{high}},
+{{moderate}},
+{{low}}
+],
+backgroundColor:[
+'#ff4d4d',
+'#ffc107',
+'#28a745'
+]
+}]
+}
+});
+
+</script>
+
+</body>
+</html>
